@@ -14,16 +14,20 @@
          */
         :root {
             /* Colors */
-            --color-background: #F8F9FA; /* Soft white/light grey */
-            --color-card-bg: #FFFFFF; /* Pure white for cards */
-            --color-text-primary: #212529; /* Dark grey/nearly black */
-            --color-text-secondary: #6C757D; /* Medium grey for subtle text */
-            --color-accent: #89CFF0; /* Deep Baby Blue (New Accent Color) */
-            --color-border: #DEE2E6; /* Very light grey border */
+            --color-background: #F8F9FA;
+            --color-card-bg: #FFFFFF;
+            --color-text-primary: #212529;
+            --color-text-secondary: #6C757D;
+            --color-accent: #89CFF0; /* Deep Baby Blue */
+            --color-border: #DEE2E6;
             
-            /* Spacing */
-            --spacing-unit: 1rem;
+            /* Spacing - Uniformed sizing for clean look */
+            --spacing-gap: 1.25rem; /* Increased gap for better separation */
+            --spacing-padding: 1.5rem;
             
+            /* Grid Heights for Desktop */
+            --grid-row-height: 220px; /* Slightly reduced height for better vertical fit */
+
             /* Font */
             --font-family-primary: 'Inter', sans-serif;
         }
@@ -38,7 +42,7 @@
             font-family: var(--font-family-primary);
             background-color: var(--color-background);
             color: var(--color-text-primary);
-            padding: var(--spacing-unit);
+            padding: var(--spacing-gap); /* Use gap for body padding */
             min-height: 100vh;
         }
 
@@ -49,31 +53,32 @@
          */
         .bento-grid {
             display: grid;
-            gap: var(--spacing-unit);
-            max-width: 1200px;
+            gap: var(--spacing-gap); /* Uses the new, consistent gap variable */
+            max-width: 1400px; /* Increased max width for 4-column layout */
             margin: 0 auto;
         }
 
         .bento-card {
             background-color: var(--color-card-bg);
             border-radius: 12px;
-            padding: calc(var(--spacing-unit) * 1.5);
+            padding: var(--spacing-padding); /* Uses the new padding variable */
             border: 1px solid var(--color-border);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: flex;
             flex-direction: column;
-            justify-content: space-between; /* Ensures content is spread/aligned */
-            overflow: hidden; /* Good for internal content */
+            justify-content: space-between; 
+            overflow: hidden; 
         }
-
+        
+        /* Subtle Zoom Hover Effect */
         .bento-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
         }
 
         /*
          * -----------------------------------------------------
-         * 3. Card Content Styling
+         * 3. Card Content Styling (Minor refinements for spacing)
          * -----------------------------------------------------
          */
         
@@ -83,7 +88,7 @@
             color: var(--color-accent);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: var(--spacing-unit);
+            margin-bottom: 0.75rem; /* Tighter spacing */
         }
 
         .card-title {
@@ -96,107 +101,83 @@
         .card-subtitle {
             font-size: 1rem;
             color: var(--color-text-secondary);
-            margin-bottom: var(--spacing-unit);
+            margin-bottom: 1rem;
         }
 
-        .social-links a {
-            color: var(--color-text-secondary);
-            text-decoration: none;
-            margin-right: var(--spacing-unit);
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .social-links a:hover {
-            color: var(--color-accent);
-        }
-
-        .small-text {
-            font-size: 0.9rem;
-            color: var(--color-text-secondary);
-        }
-
-        .highlight-text {
-            color: var(--color-accent);
-            font-weight: 600;
-        }
-        
         /* Specific content enhancements */
+        #card-1 {
+            /* >>> START OF NEW CSS FOR BACKGROUND IMAGE <<< */
+            background-image: url('bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-color: rgba(255, 255, 255, 0.75); /* White overlay to lighten the image */
+            background-blend-mode: overlay; /* Blend mode for text visibility */
+            border: none; /* Removing the border for the full background image effect */
+            /* >>> END OF NEW CSS FOR BACKGROUND IMAGE <<< */
+        }
+        
         #card-1 .card-title {
-            font-size: 2.2rem; /* Larger title for the profile card */
-        }
-
-        #card-2 .card-title, #card-5 .card-title {
-            font-size: 1.8rem;
-        }
-
-        /* Playlist Card (Wide bottom card) */
-        #card-6 {
-            padding: calc(var(--spacing-unit) * 1);
-            text-align: center;
+            font-size: 2.2rem; 
         }
         
-        #card-6 .card-header {
-            margin-bottom: 0.5rem;
-        }
-        
+        /* Playlist Card height adjusted */
         .music-player-placeholder {
-            background-color: var(--color-border);
-            color: var(--color-text-secondary);
-            padding: var(--spacing-unit);
-            border-radius: 8px;
-            font-style: italic;
-            height: 80px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 0.5rem;
+            height: 400px; /* Slightly shorter */
         }
 
 
         /*
          * -----------------------------------------------------
-         * 4. Responsiveness (The Bento Grid)
+         * 4. Responsive Grid Definitions (Repaired Sizing/Spacing)
          * -----------------------------------------------------
          */
         
-        /* Mobile (Default: Stacked Vertically) */
+        /* Mobile (Default: Single Column) */
         .bento-grid {
             grid-template-columns: 1fr;
-            grid-auto-rows: minmax(180px, auto); 
+            grid-auto-rows: minmax(150px, auto); /* More flexible height on mobile */
         }
-
-        /* Large Card (Profile) size adjustment on mobile */
-        #card-1 {
-            min-height: 250px;
-        }
-
-
-        /* Desktop/Tablet Layout (Bento Grid) */
+        
+        /* Tablet/Small Desktop (3-column layout) */
         @media (min-width: 768px) {
             .bento-grid {
-                /* Create a 3-column base grid */
                 grid-template-columns: repeat(3, 1fr);
-                grid-auto-rows: 250px; /* Uniform height for clean grid rows */
+                grid-auto-rows: var(--grid-row-height); /* Consistent row height */
             }
 
-            /* Card 1 (Profile): Large box (2x2) */
-            #card-1 {
-                grid-column: span 2;
-                grid-row: span 2;
-            }
-
-            /* Card 3 (Tech Stack): Medium box (1x2) */
-            #card-3 {
-                grid-column: span 1;
-                grid-row: span 2;
-            }
+            /* Stack 1 (Profile & Subjects) */
+            #card-1 { grid-column: span 2; grid-row: span 2; }
+            #card-3 { grid-column: span 1; grid-row: span 2; }
             
-            /* Card 6 (Playlist): Wide box at the bottom (3x1) */
-            #card-6 {
-                grid-column: span 3;
-                grid-row: auto; 
+            /* Stack 2 (Four small cards in a 2x2 arrangement below Stack 1) */
+            #card-2 { grid-column: 1; grid-row: 3; }
+            #card-4 { grid-column: 2; grid-row: 3; }
+            #card-5 { grid-column: 1; grid-row: 4; }
+            #card-7 { grid-column: 2; grid-row: 4; }
+            
+            /* Card 6 (Playlist) at the bottom */
+            #card-6 { grid-column: span 4; grid-row: 5; }
+        }
+
+        /* Large Desktop (4-column layout for the tightest bento effect) */
+        @media (min-width: 1200px) {
+            .bento-grid {
+                grid-template-columns: repeat(4, 1fr); /* Clean 4-column base grid */
+                grid-auto-rows: var(--grid-row-height);
             }
+
+            /* Stack 1 (2x2 Profile, 2x2 Subjects) */
+            #card-1 { grid-column: span 2; grid-row: span 2; }
+            #card-3 { grid-column: span 2; grid-row: span 2; } /* Subjects now takes 2 columns */
+            
+            /* Stack 2 (Four small cards in one row) */
+            #card-2 { grid-column: 1; grid-row: 3; }
+            #card-4 { grid-column: 2; grid-row: 3; }
+            #card-5 { grid-column: 3; grid-row: 3; }
+            #card-7 { grid-column: 4; grid-row: 3; }
+            
+            /* Card 6 (Playlist) at the bottom */
+            #card-6 { grid-column: span 4; grid-row: 4; } /* Spans all 4 columns */
         }
     </style>
 </head>
@@ -212,44 +193,17 @@
                     B.Sc. (Hons) <span class="highlight-text">Food Technology</span>
                 </p>
                 <blockquote style="border-left: 3px solid var(--color-accent); padding-left: 1rem; margin-top: 1.5rem;">
-                    <p class="card-subtitle" style="margin-bottom: 0;">&ldquo;Innovating food safety.&rdquo;</p>
+                    <p class="card-subtitle" style="margin-bottom: 0;">“Innovating food safety.”</p>
                 </blockquote>
             </div>
             <div>
                 <p class="small-text">Year 1 Student</p>
                 <div class="social-links">
-                    <a href="#linkedin">LinkedIn</a>
-                    <a href="#github">GitHub</a>
-                    <a href="#portal">UMT Portal</a>
+                    <a href="https://pelajar.mynemo.umt.edu.my/index.php" target="_blank">My NEMO</a>
+                    <a href="#" target="_blank">GitHub</a>
+                    <a href="#" target="_blank">UMT Portal</a>
                 </div>
             </div>
-        </section>
-
-        <section id="card-2" class="bento-card">
-            <header class="card-header">Current Location</header>
-            <div>
-                <h2 class="card-title">UMT, Kuala Nerus</h2>
-                <p class="small-text">Terengganu, Malaysia</p>
-                <p class="small-text highlight-text" id="time-placeholder">2:26 PM</p>
-            </div>
-            <script>
-                // Simple script to update time (non-critical, pure front-end for effect)
-                document.addEventListener('DOMContentLoaded', function() {
-                    function updateTime() {
-                        // Use the correct time zone for Kuala Terengganu (+08)
-                        const now = new Date();
-                        const options = { 
-                            hour: '2-digit', 
-                            minute: '2-digit', 
-                            hour12: true, 
-                            timeZone: 'Asia/Kuala_Lumpur' // Malaysia timezone
-                        };
-                        document.getElementById('time-placeholder').textContent = now.toLocaleTimeString('en-US', options);
-                    }
-                    updateTime();
-                    setInterval(updateTime, 60000); // Update every minute
-                });
-            </script>
         </section>
 
         <section id="card-3" class="bento-card">
@@ -264,16 +218,44 @@
                 </ul>
             </div>
         </section>
+        
+        <section id="card-2" class="bento-card">
+            <header class="card-header">Current Location</header>
+            <div>
+                <h2 class="card-title">UMT, Kuala Nerus</h2>
+                <p class="small-text">Terengganu, Malaysia</p>
+                <p class="small-text highlight-text" id="time-placeholder">3:49 PM</p> 
+            </div>
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    function updateTime() {
+                        const now = new Date();
+                        const options = { 
+                            hour: '2-digit', 
+                            minute: '2-digit', 
+                            hour12: true, 
+                            timeZone: 'Asia/Kuala_Lumpur'
+                        };
+                        const timeElement = document.getElementById('time-placeholder');
+                        if (timeElement) {
+                             timeElement.textContent = now.toLocaleTimeString('en-US', options);
+                        }
+                    }
+                    updateTime();
+                    setInterval(updateTime, 60000); 
+                });
+            </script>
+        </section>
 
         <section id="card-4" class="bento-card">
             <header class="card-header">Research Interest</header>
             <div>
                 <h2 class="card-title">Smart Food Packaging Technology</h2>
                 <p class="small-text">
-                    Focus on developing systems where the packaging itself <span class="highlight-text">detects food freshness and spoilage</span> indicators.
+                    Packaging that detects food freshness and spoilage indicators.
                 </p>
             </div>
-            <a href="#" class="small-text highlight-text" style="align-self: flex-start;">Explore Topic &rarr;</a>
+            <a href="#" class="small-text highlight-text" style="align-self: flex-start;">Explore Topic →</a>
         </section>
 
         <section id="card-5" class="bento-card">
@@ -285,12 +267,21 @@
                 </p>
             </div>
         </section>
+        
+        <section id="card-7" class="bento-card">
+            <header class="card-header">Core Mission</header>
+            <div>
+                <h2 class="card-title">Why Food Tech Matters in Malaysia</h2>
+                <p class="small-text">
+                    Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.
+                </p>
+            </div>
+        </section>
 
         <section id="card-6" class="bento-card">
             <header class="card-header">Study Soundtrack</header>
-            <h2 class="card-title" style="margin-bottom: 0;">Lo-Fi Beats for Focus</h2>
-            <div class="music-player-placeholder">
-                [ Placeholder for Embedded Music Player Widget ]
+                        <div class="music-player-placeholder">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2LlOeW5rVcvl3QcPNPcDus?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
         </section>
 
