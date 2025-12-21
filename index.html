@@ -20,13 +20,14 @@
             --color-text-secondary: #6C757D;
             --color-accent: #89CFF0; /* Deep Baby Blue */
             --color-border: #DEE2E6;
+            --color-science-blue: #2c5282;
             
             /* Spacing - Uniformed sizing for clean look */
-            --spacing-gap: 1.25rem; /* Increased gap for better separation */
+            --spacing-gap: 1.25rem; 
             --spacing-padding: 1.5rem;
             
             /* Grid Heights for Desktop */
-            --grid-row-height: 220px; /* Slightly reduced height for better vertical fit */
+            --grid-row-height: 220px; 
 
             /* Font */
             --font-family-primary: 'Inter', sans-serif;
@@ -42,7 +43,7 @@
             font-family: var(--font-family-primary);
             background-color: var(--color-background);
             color: var(--color-text-primary);
-            padding: var(--spacing-gap); /* Use gap for body padding */
+            padding: var(--spacing-gap); 
             min-height: 100vh;
         }
 
@@ -53,15 +54,15 @@
          */
         .bento-grid {
             display: grid;
-            gap: var(--spacing-gap); /* Uses the new, consistent gap variable */
-            max-width: 1400px; /* Increased max width for 4-column layout */
+            gap: var(--spacing-gap); 
+            max-width: 1400px; 
             margin: 0 auto;
         }
 
         .bento-card {
             background-color: var(--color-card-bg);
             border-radius: 12px;
-            padding: var(--spacing-padding); /* Uses the new padding variable */
+            padding: var(--spacing-padding); 
             border: 1px solid var(--color-border);
             transition: transform 0.3s ease, box-shadow 0.3s ease;
             display: flex;
@@ -78,7 +79,7 @@
 
         /*
          * -----------------------------------------------------
-         * 3. Card Content Styling (Minor refinements for spacing)
+         * 3. Card Content Styling
          * -----------------------------------------------------
          */
         
@@ -88,7 +89,7 @@
             color: var(--color-accent);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-bottom: 0.75rem; /* Tighter spacing */
+            margin-bottom: 0.75rem; 
         }
 
         .card-title {
@@ -104,80 +105,112 @@
             margin-bottom: 1rem;
         }
 
+        .highlight-text {
+            color: var(--color-accent);
+            font-weight: 600;
+        }
+
+        .small-text {
+            font-size: 0.85rem;
+            color: var(--color-text-secondary);
+        }
+
+        .social-links a {
+            text-decoration: none;
+            color: var(--color-accent);
+            font-size: 0.85rem;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        /* Lab Timer Button Styling */
+        .btn-lab-timer {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 10px 20px;
+            background-color: var(--color-science-blue);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-lab-timer:hover {
+            background-color: #4299e1;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+        }
+
         /* Specific content enhancements */
         #card-1 {
-            /* >>> START OF NEW CSS FOR BACKGROUND IMAGE <<< */
             background-image: url('bg.jpg');
             background-size: cover;
             background-position: center;
-            background-color: rgba(255, 255, 255, 0.75); /* White overlay to lighten the image */
-            background-blend-mode: overlay; /* Blend mode for text visibility */
-            border: none; /* Removing the border for the full background image effect */
-            /* >>> END OF NEW CSS FOR BACKGROUND IMAGE <<< */
+            background-color: rgba(255, 255, 255, 0.75); 
+            background-blend-mode: overlay; 
+            border: none; 
         }
         
         #card-1 .card-title {
             font-size: 2.2rem; 
         }
         
-        /* Playlist Card height adjusted */
         .music-player-placeholder {
-            height: 400px; /* Slightly shorter */
+            height: 152px; 
         }
-
 
         /*
          * -----------------------------------------------------
-         * 4. Responsive Grid Definitions (Repaired Sizing/Spacing)
+         * 4. Responsive Grid Definitions
          * -----------------------------------------------------
          */
         
-        /* Mobile (Default: Single Column) */
+        /* Mobile */
         .bento-grid {
             grid-template-columns: 1fr;
-            grid-auto-rows: minmax(150px, auto); /* More flexible height on mobile */
+            grid-auto-rows: minmax(150px, auto); 
         }
         
         /* Tablet/Small Desktop (3-column layout) */
         @media (min-width: 768px) {
             .bento-grid {
                 grid-template-columns: repeat(3, 1fr);
-                grid-auto-rows: var(--grid-row-height); /* Consistent row height */
+                grid-auto-rows: var(--grid-row-height); 
             }
 
-            /* Stack 1 (Profile & Subjects) */
             #card-1 { grid-column: span 2; grid-row: span 2; }
             #card-3 { grid-column: span 1; grid-row: span 2; }
             
-            /* Stack 2 (Four small cards in a 2x2 arrangement below Stack 1) */
             #card-2 { grid-column: 1; grid-row: 3; }
             #card-4 { grid-column: 2; grid-row: 3; }
-            #card-5 { grid-column: 1; grid-row: 4; }
-            #card-7 { grid-column: 2; grid-row: 4; }
+            #card-5 { grid-column: 3; grid-row: 3; }
+            #card-7 { grid-column: 1; grid-row: 4; }
+            #card-8 { grid-column: 2 / span 2; grid-row: 4; } /* Lab Timer Card */
             
-            /* Card 6 (Playlist) at the bottom */
-            #card-6 { grid-column: span 4; grid-row: 5; }
+            #card-6 { grid-column: span 3; grid-row: 5; }
         }
 
-        /* Large Desktop (4-column layout for the tightest bento effect) */
+        /* Large Desktop (5-column layout for the new button card) */
         @media (min-width: 1200px) {
             .bento-grid {
-                grid-template-columns: repeat(4, 1fr); /* Clean 4-column base grid */
+                grid-template-columns: repeat(5, 1fr); 
                 grid-auto-rows: var(--grid-row-height);
             }
 
-            /* Stack 1 (2x2 Profile, 2x2 Subjects) */
             #card-1 { grid-column: span 2; grid-row: span 2; }
-            #card-3 { grid-column: span 2; grid-row: span 2; } /* Subjects now takes 2 columns */
+            #card-3 { grid-column: span 3; grid-row: span 2; } 
             
-            /* Stack 2 (Four small cards in one row) */
             #card-2 { grid-column: 1; grid-row: 3; }
             #card-4 { grid-column: 2; grid-row: 3; }
             #card-5 { grid-column: 3; grid-row: 3; }
             #card-7 { grid-column: 4; grid-row: 3; }
+            #card-8 { grid-column: 5; grid-row: 3; } /* Lab Timer Card occupies new column */
             
-            /* Card 6 (Playlist) at the bottom */
-            #card-6 { grid-column: span 4; grid-row: 4; } /* Spans all 4 columns */
+            #card-6 { grid-column: span 5; grid-row: 4; } 
         }
     </style>
 </head>
@@ -224,35 +257,16 @@
             <div>
                 <h2 class="card-title">UMT, Kuala Nerus</h2>
                 <p class="small-text">Terengganu, Malaysia</p>
-                <p class="small-text highlight-text" id="time-placeholder">3:49 PM</p> 
+                <p class="small-text highlight-text" id="time-placeholder">--:--</p> 
             </div>
-            <script>
-                document.addEventListener('DOMContentLoaded', function() {
-                    function updateTime() {
-                        const now = new Date();
-                        const options = { 
-                            hour: '2-digit', 
-                            minute: '2-digit', 
-                            hour12: true, 
-                            timeZone: 'Asia/Kuala_Lumpur'
-                        };
-                        const timeElement = document.getElementById('time-placeholder');
-                        if (timeElement) {
-                             timeElement.textContent = now.toLocaleTimeString('en-US', options);
-                        }
-                    }
-                    updateTime();
-                    setInterval(updateTime, 60000); 
-                });
-            </script>
         </section>
 
         <section id="card-4" class="bento-card">
             <header class="card-header">Research Interest</header>
             <div>
-                <h2 class="card-title">Smart Food Packaging Technology</h2>
+                <h2 class="card-title">Smart Food Packaging</h2>
                 <p class="small-text">
-                    Packaging that detects food freshness and spoilage indicators.
+                    Packaging that detects food freshness and spoilage.
                 </p>
             </div>
             <a href="#" class="small-text highlight-text" style="align-self: flex-start;">Explore Topic →</a>
@@ -271,21 +285,52 @@
         <section id="card-7" class="bento-card">
             <header class="card-header">Core Mission</header>
             <div>
-                <h2 class="card-title">Why Food Tech Matters in Malaysia</h2>
+                <h2 class="card-title">Sustainability</h2>
                 <p class="small-text">
-                    Sustainable food security is crucial for our future. By optimizing local processing methods, we can reduce waste and improve nutrition.
+                    Optimizing local food processing methods to reduce waste.
                 </p>
             </div>
         </section>
 
+        <section id="card-8" class="bento-card">
+            <header class="card-header">Productivity Tools</header>
+            <div>
+                <h2 class="card-title">Lab Timer 🔬</h2>
+                <p class="small-text">
+                    A specialized Pomodoro tool for laboratory sessions.
+                </p>
+            </div>
+            <a href="https://s78694.github.io/lab-timer-app./app.html" target="_blank" class="btn-lab-timer">Try My Lab Timer App</a>
+        </section>
+
         <section id="card-6" class="bento-card">
             <header class="card-header">Study Soundtrack</header>
-                        <div class="music-player-placeholder">
-                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/2LlOeW5rVcvl3QcPNPcDus?utm_source=generator" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+            <div class="music-player-placeholder">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/37i9dQZF1DWWQRvui9Df7X" width="100%" height="152" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
             </div>
         </section>
 
     </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            function updateTime() {
+                const now = new Date();
+                const options = { 
+                    hour: '2-digit', 
+                    minute: '2-digit', 
+                    hour12: true, 
+                    timeZone: 'Asia/Kuala_Lumpur'
+                };
+                const timeElement = document.getElementById('time-placeholder');
+                if (timeElement) {
+                     timeElement.textContent = now.toLocaleTimeString('en-US', options);
+                }
+            }
+            updateTime();
+            setInterval(updateTime, 60000); 
+        });
+    </script>
     
 </body>
 </html>
